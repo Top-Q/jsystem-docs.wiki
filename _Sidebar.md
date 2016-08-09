@@ -1,5 +1,5 @@
 * [[Introduction|Introduction]]
-    * [[General Description|General-Description]]
+    * [[General Description|Home]]
     * [[Quick Start Guide|Quick-Start-Guide]]
     * [[Automation Testing Guidelines|Automation-Testing-Guidelines]]
 * [[Interface Overview|Interface-Overview]]
