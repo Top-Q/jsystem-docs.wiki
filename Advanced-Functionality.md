@@ -52,14 +52,13 @@ Automation projects with JSystem are Java projects, like all java projects when 
 The class loader of the JRunner loads jars from the following libraries in the following order:
 
 1. JRunner/thirdparty/ant/lib
-
 1. JRunner/thirdparty/commonLib
-2. JRunner/thirdparty/lib
-3. JRunner/customer\_lib
-4. JRunner/lib
-5. user additional libs (see next section)
-6. automation project lib (lib folder in test project)
-7. automation project tests
+1. JRunner/thirdparty/lib
+1. JRunner/customer\_lib
+1. JRunner/lib
+1. user additional libs (see next section)
+1. automation project lib (lib folder in test project)
+1. automation project tests
 
 
 ### Adding User Jars
