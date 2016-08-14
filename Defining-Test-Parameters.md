@@ -3,7 +3,9 @@ The test parameters are “test class members”; In order to expose the test pa
 
 *Code Example*
 
-~~~~~ JAVA
+
+~~~~ Java
+
 package com.aqua.services.multiuser;
 
 import junit.framework.SystemTestCase4;
@@ -46,7 +48,8 @@ public class TestParametersExample extends SystemTestCase4 {
 	}
 }
 
-~~~~~
+~~~~
+
 
 ## JSystem JRunner GUI Representation
 The **“Defining Test Parameters”** code example, as it appears in the JSystem JRunner.
@@ -122,7 +125,7 @@ The **“PackectSize”** parameter value is also visualized as a drop down list
 ### Supported Objects
 In addition to primitives and lists, JSystem supports **“java.io.File”** types and **“java.util.Date”** objects.
 
-### Supported Objects Code Example
+#### Supported Objects Code Example
 The code example shows a test with test parameters of type **“java.io.File”** and **“java.util.Date”**
 package com.aqua.services.multiuser;
 
@@ -189,7 +192,7 @@ The **“@ParameterProperties”** annotation allows the test author to group pa
 
 In order to group parameters together add the  **”@ParameterProperties”** annotation to the parameter setter, add the key **“section”** and define the section name as the value.
 
-## Grouping Parameters in Tabs Code Example
+### Grouping Parameters in Tabs Code Example
 The code below shows a test in which test parameters are grouped into two tabs **“Ping Configuration”** and **“Ping Destination”**.
 
 ~~~~~JAVA
