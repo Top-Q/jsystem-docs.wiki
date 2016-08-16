@@ -110,7 +110,7 @@ If everything has gone smoothly,  you should get a *BUILD SUCCESS* message and a
                 └───sut
 ~~~~
 
-### Create your first test
+### Creating your first test
 
 **You can import the project as a Maven project to your favorite IDE or edit the source files using any text editor.**
 
@@ -142,7 +142,7 @@ JSystem tests are very much like regular JUnit tests. The main difference is tha
 The Junit `@Test` annotation is used to signal JSystem about test methods. To learn more about JUnit visit the [JUnit site](http://junit.org/junit4/).
 If you are using any popular Java IDE to create the example, you can already execute the test as a JUnit test
 
-### Add parameters to tests
+### Adding parameters to tests
 JSystem allows us to define parameters for each test. This allow us to create single tests that can be used for testing various conditions. Each test parameter is a member in our class that has a getter and a setter method.
 
 ~~~~ Java
@@ -189,7 +189,7 @@ However, this is enough for exposing parameters to the tests, if we will have mo
 	}
 ~~~~
 
-### Build the project
+### Building the project
 If you are using any popular IDE like Eclipse or Intellij, and the IDE is configured to perform automatic build,  you can skip this step. 
 Before executing our tests we will need to compile the project. Open your operating system console, change directory to the project root folder and type the following command
 
@@ -203,40 +203,32 @@ This will use Maven to compile the Java sources in the project target directory.
 We now met the minimum requirements for executing JSystem tests. Change directory to the runner folder and launch JSystem by clicking on the run.bat batch file or the run shell script according to your operating system.
 First, we will need to switch to our newly created project. From JSystem, Select **File->Switch Project**
 
-**IMAGE**
-Switch JSystem Project
-
+[[images/GettingStarted/switch_project.png]]
 
 In the file chooser dialog, select the project we have just created.
 
-**IMAGE**
-Select JSystem Project
+[[images/GettingStarted/select_project.png]]
 
 When JSystem finishes loading the project, the right side pane will display all the tests in the project. You can now select the test we have implemented and use the yellow arrow button for adding the test to the scenario
 
-**IMAGE**
-Select JSystem Test
+[[images/GettingStarted/select_test.png]]
 
-On the left pane, double click on the test to open the Test Info pane. In this pane you will be able to see the test parameter we have defined earlier.
+On the left pane, double click on the test to open the **Test Info pane**. In this pane you will be able to see the test parameter we have defined earlier.
 
-**IMAGE**
-Show JSystem Test Parameters
+[[images/GettingStarted/test_parameters.png]]
 
 Set the value for the parameter. Since the test is looking for a file in the current directory, we will select a file that we know exists in the runner root folder.
 
-**IMAGE**
-Setting JSystem Test Parameters
+[[images/GettingStarted/setting_test_parameters.png]]
 
-The scenario is ready. Click on the green play button to execute the test.
+The scenario is ready. Click on the play [[images/GettingStarted/play_btn.png]] button to execute the test.
 
-**IMAGE**
-JSystem play button
+JSystem reporter tab shows the current execution reports. To see additional information, click on the report [[images/GettingStarted/report_btn.png]] button
 
-JSystem reporter tab shows the current execution reports. To see additional information, click on the log button
-
-**IMAGE**
 
 An HTML report would be opened on your default operating system browser.
+
+[[images/GettingStarted/report.png]]
 
 ## Get more descriptive
 Let’s get back to our test code and add some descriptive data.
@@ -344,7 +336,7 @@ If everything has gone smoothly,  you should get a BUILD SUCCESS message and a p
 
 You can import the project as a Maven project to your favorite IDE or edit the source files using any text editor.
 
-### Create your first System Object
+### Creating your first System Object
 System Objects are Java modules used to interface with devices and applications in the testing environment.
 In the folder my-so-proj/src/main/java/org/jsystem, create a new Java class file with the name FileSystemSo.java.
 Edit the file and paste the following content:
