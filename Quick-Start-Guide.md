@@ -273,15 +273,17 @@ To add description to the test parameters, add JSystem `@ParameterProperties` an
 	}
 ~~~~
 
-Refresh the Runner
-To see all the awesome changes you have made, rebuild your project using Maven, switch to the runner and click on the refresh button.
 
-**IMAGE**
-JSystem Refresh Button
+To see all the awesome changes you have made, recompile your project using Maven or your IDE, switch to the runner and click on the refresh [[images/GettingStarted/refresh_btn.png]] button.
 
-## Generate a System Objects project
+[[images/GettingStarted/test_with_description.png]]
+
+## System Object Project
 JSystem enables the user to adjust the automation changes via a modulated system referred to as system objects (SystemObjects), These SystemObjects communicates directly with the business logic of the product.
 JSystem has the ability to connect directly to the application API enabling low maintenance migration.
+
+### Generating System Objects project
+
 Open your operating system console, change directory to the folder in which you would like to create the project, and type the following command
 
 ~~~~
@@ -296,16 +298,33 @@ Choose archetype:
 2: http://maven.top-q.co.il/content/groups/public/archetype-catalog.xml -> org.jsystemtest.archetypes:jsystem-so-archetype (-)
 Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): :
 ~~~~
-To generate from System Objects project archetype, select 2.
+To generate from System Objects project archetype, select *2*.
 
 In the following steps, you will be asked to select the JSystem version to be used.
 
 ~~~~
 Choose org.jsystemtest.archetypes:jsystem-tests-archetype version:
-1: 6.0.04
-2: 6.0.05-SNAPSHOT
-Select the latest stable version ,(which does not include SNAPSHOT in the name). In this case we will select 1.
+1: 6.0.01
+2: 6.0.02-SNAPSHOT
+3: 6.0.02
+4: 6.0.03-SNAPSHOT
+5: 6.1.00-SNAPSHOT
+6: 6.1.00
+7: 6.1.01-SNAPSHOT
+8: 6.1.01
+9: 6.1.02-SNAPSHOT
+10: 6.1.02
+11: 6.1.03-SNAPSHOT
+12: 6.1.03
+13: 6.1.04-SNAPSHOT
+14: 6.1.04
+15: 6.1.05-SNAPSHOT
+~~~~
+Select the latest stable version ,(which does not include SNAPSHOT in the name). In this case we will select *14*.
+
 In the following step, you will be asked to define group Id, artifact Id, version and package.
+
+~~~~
 Define value for property ‘groupId’: : org.jsystem
 Define value for property ‘artifactId’: : my-so-proj
 Define value for property ‘version’: 1.0-SNAPSHOT: :
@@ -318,27 +337,26 @@ package: org.jsystem
 Y: : Y
 ~~~~~
 
-In this example, we will use org.jsystem as groupId and my-so-proj as a artifactId. You can leave the default values for the version and package.
+In this example, we will use **org.jsystem** as groupId and **my-so-proj** as an artifactId. You can leave the default values for the version and package.
 If everything has gone smoothly,  you should get a BUILD SUCCESS message and a project with the following structure will be generated.
 
 ~~~~
-└───my-so-proj
-|       └───src
-|             └───main
-|                   ├───assembly
-|                   ├───java
-|                   │     └───org
-|                   │         └───jsystem –> Your system objects code comes here.
-|                   └───resources
-|                         └───sut
-|
+├───my-so-proj
+│   └───src
+│       └───main
+│           ├───assembly
+│           ├───java
+│           │   └───org
+│           │       └───jsystem -> You system objects code comes here
+│           └───resources
+│               └───sut
 ~~~~
 
 You can import the project as a Maven project to your favorite IDE or edit the source files using any text editor.
 
 ### Creating your first System Object
 System Objects are Java modules used to interface with devices and applications in the testing environment.
-In the folder my-so-proj/src/main/java/org/jsystem, create a new Java class file with the name FileSystemSo.java.
+In the folder **my-so-proj/src/main/java/org/jsystem**, create a new Java class file with the name **FileSystemSo.java**.
 Edit the file and paste the following content:
 
 ~~~~ Java
@@ -367,17 +385,20 @@ public class FileSystemSo extends SystemObjectImpl {
 	}
 }
 ~~~~
-Close JSystem and open your operating system console. Change directory to my-so-proj project and type the following command:
+Close JSystem and open your operating system console. Change directory to the **my-so-proj** project and build it using the following command:
 
 ~~~~
 > mvn clean install
 ~~~~
 
-If everything has gone smoothly, you should get a BUILD SUCCESS message and a my-so-proj directory will be created under Maven repository.
-Integrating test with System Object
-Add the System object project as a dependency
+If everything has gone smoothly, you should get a BUILD SUCCESS message and the **my-so-proj** artifact will be add to your local Maven repository.
+
+## Linking the projects together
+
+### Adding the System object project as a dependency
 Tests projects use the system objects for communicating with the system under test. To link the projects we should add the system objects project as a dependency in the tests project.
-Open the tests project, my-tests-proj POM.xml file. You can use Eclipse POM Maven Editor or just use your favorite text editor. Find the Dependencies section and add a section that describes your system object GAV coordinated (Group Id, Artifact ID and version).
+
+Open the tests project **my-tests-proj** **POM.xml** file. You can use Eclipse POM Maven Editor or just use your favorite text editor. Find the Dependencies section and add a section that describes your system object GAV coordinated (Group Id, Artifact ID and version).
 
 ~~~~XML
 <dependencies>
@@ -394,7 +415,7 @@ Open the tests project, my-tests-proj POM.xml file. You can use Eclipse POM Mave
 ~~~~
 
 ### Lib folder
-Make sure JSystem is closed and open your operating system console. Change directory to my-tests-proj project and type the following command:
+Make sure JSystem is closed and open your operating system console. Change directory to **my-tests-proj** project and type the following command:
 
 ~~~~
 > mvn clean install
@@ -402,23 +423,36 @@ Make sure JSystem is closed and open your operating system console. Change direc
 
 Maven will compile and build the project. Under **my-so-proj** project a new folder with name *lib* will be created that will contain the **my-so-proj-1.0-SNAPSHOT.jar** jar.
 
-**IMAGE**
-my tests proj structure with lib
+~~~~
+└───my-tests-proj  
+    ├───lib -> Project dependencies
+    ├───src
+    │   └───main
+    │       ├───assembly
+    │       ├───java
+    │       │   └───org
+    │       │       └───jsystem
+    │       └───resources
+    │           ├───scenarios
+    │           └───sut
+~~~~
 
 
-**If JSystem wasn’t closed during the command execution, JSystem would lock the Jar files under lib and Maven will not be able to replace them with new ones.**
 
-JSystem does not and should not work with Maven dependency mechanism. For that reason, every time you build your tests project the Maven assembly plugin is configured to create lib folder under your tests root project and copy all the dependencies which are not already included in JSystem to this folder.
+**Important** If JSystem wasn’t closed during the command execution, JSystem would lock the Jar files under lib and Maven will not be able to replace them with new ones.
+
+JSystem does not and should not work with Maven dependency mechanism. For that reason, every time you build your tests project the Maven assembly plugin is configured to create *lib* folder under your tests root project and copy all the dependencies which are not already included in JSystem to this folder.
+
 When JSystem begins to execute the projects tests it includes all the jars that are located in the lib folder to the Java class path.
 
-**If you want to exclude some of the jars from being copied to the lib folder, for example, your tests project jar, edit the create-lib.xml file that is located in src/main/assembly folder.**
+**Note:** If you want to exclude some of the jars from being copied to the lib folder, for example, your tests project jar, edit the create-lib.xml file that is located in src/main/assembly folder.
 
-## Use the system object in the test
+## Using the system object in the test
 To instantiate the SO from the test add the following method:
 
 ~~~~ Java
         
-    private FileSystemSo fileSystem;
+        private FileSystemSo fileSystem;
 
 	@Before
 	public void setUp() throws Exception {
@@ -456,47 +490,42 @@ public class FileOperations extends SystemTestCase4 {
 	 * Verifies that the specified file exists in the current folder
 	 */
 	@Test
-    @TestProperties(name = "Verify that file ${fileName} exists", paramsInclude = { "fileName" })
-    public void verifyFileExistence(){
+        @TestProperties(name = "Verify that file ${fileName} exists", paramsInclude = { "fileName" })
+        public void verifyFileExistence(){
 		fileSystem.verifyFileExistence(fileName);
 
-    }
+        }
 
-    public String getFileName() {
-        return fileName;
-    }
+        public String getFileName() {
+            return fileName;
+        }
 
-    @ParameterProperties(description = "Expected file name")
-    public void setFileName(String fileName) {
-        this.fileName = fileName;
-    }
+       @ParameterProperties(description = "Expected file name")
+       public void setFileName(String fileName) {
+           this.fileName = fileName;
+       }
 
 }
 ~~~~
 
-4. Use System Under Test (SUT) independence
+### Using System Under Test (SUT) independence
 SUT Independence is the ability to run the same test on different setups without changing the test.
 [Learn more about SUT](http://jsystem.org/sut-independence/#SUTIndependence)
 
-To create a SUT file, open JSystem and click on the SUT Planner button.
-**IMAGE**
-JSystem SUT Planner Button
+To create a SUT file, open JSystem and click on the SUT Planner [[images/GettingStarted/sut_planner_btn.png]] button.
 
-Mark the System Under Test icon and click on the Add System Object button.
+Click on the first row in the table, and the **Add system object** [[images/GettingStarted/add_so_btn.png]] will become enabled. Click on the button. 
+You will be asked to select the system object you have just created.
 
-**IMAGE**
-JSystem Add System Object Button
+[[images/GettingStarted/select_so.png]]
 
-Select FileSystemSo System object
+Enter the name of the system object. The name is the key used in the tests to address the specific system object that is configured in the SUT file. 
 
-**IMAGE**
-JSystem select File System SO Button
-
-Set a name for the System object
-**IMAGE**
-JSystem name SO
+[[images/GettingStarted/set_so_name.png]]
 
 Set a folder name for fileSystemSo data member, folder. (e.g. c:\) and click on the save button.
-Set Value For Folder Name
-Set Folder Name
+
+[[images/GettingStarted/setting_folder_in_so.png]]
+
+
 That’s it. You can now execute your first test.
