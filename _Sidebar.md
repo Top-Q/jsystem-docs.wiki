@@ -31,6 +31,7 @@
     * [[Fixtures|Fixtures]]
     * [[Run and Summary Properties|Run-and-Summary-Properties]]
 * [[Advanced Functionality|Advanced-Functionality]]
+    * [[JSystem Maven Plugin|JSystem-Maven-Plugin]]
 * Core System Objects
     * Cli (SSH/Telnet/RS323)
  
