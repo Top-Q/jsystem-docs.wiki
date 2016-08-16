@@ -3,12 +3,12 @@ In this example we will create a simple JSystem project to verify existence of f
  
 ## Preconditions
 
-### Install Java JDK
+### Java JDK
 JSystem is a pure Java framework and it needs Oracle’s JVM to run.
 To create and compile tests, the Java compiler and tools that are part of the JDK package are also required. If Java is not already installed on your machine, download and install Java 1.7 from Oracle’s site.
 After you have installed Java 1.7, you need to set the JAVA_HOME environment variable to point to the JRE installation directory and update your path environment variable.
 
-### Install Maven
+### Maven
 Apache Maven is a software project management and comprehension tool. JSystem’s projects follow the Maven conventions and it will be used for building our projects.
 If Maven is not already installed on your machine download it, extract it and add the bin folder to your path environment variable. If you want to make sure that it is installed correctly, open your operating system console and type
 ~~~~
@@ -18,19 +18,29 @@ If Maven is not already installed on your machine download it, extract it and ad
 You should see something like
 
 ~~~
-Apache Maven 3.0.4 (r1232337; 2012-01-17 10:44:56+0200)
+Apache Maven 3.3.9 (bb52d8502b132ec0a5a3f4c09453c07478323dc5; 2015-11-10T18:41:47+02:00)
 Maven home: C:\Program Files (x86)\apache-maven-3.0.4\bin\..
-Java version: 1.6.0_25, vendor: Sun Microsystems Inc.
-Java home: C:\Program Files (x86)\Java\jdk1.6.0_25\jre
-Default locale: iw_IL, platform encoding: Cp1255
-OS name: “windows 7″, version: “6.1″, arch: “x86″, family: “windows”
+Java version: 1.8.0_31, vendor: Oracle Corporation
+Java home: C:\Program Files\Java\jdk1.8.0_31\jre
+Default locale: en_US, platform encoding: Cp1255
+OS name: "windows 7", version: "6.1", arch: "amd64", family: "dos"
 
 ~~~
-### Download and install JSystem
+
+**Reference**: More instructions on installing Maven can be found in [this](https://maven.apache.org/install.html) link
+
+### JSystem
 
 Go to the [downloads](https://github.com/Top-Q/jsystem/releases) page and install the latest stable JSystem version.
 Generate a test project
-Top-Q Maven repository holds an archetype catalog which describes different projects archetypes that can be generated. We will start by generating a new JSystem Tests project.
+
+## Tests Project
+
+Top-Q Maven repository holds an archetype catalog which describes different projects archetypes that can be generated. 
+
+### Generating Tests Project
+
+We will start by generating a new JSystem Tests project.
 Open your operating system console, change directory to the folder that you would like to create the project in, and type the following command
 
 ~~~~
@@ -46,16 +56,29 @@ Choose archetype:
 Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): :
 ~~~~
 
-To generate from tests project archetype, select 1.
+To generate from tests project archetype, select *1*.
 In the following steps, you will be asked to select the JSystem version to be used.
 
 ~~~~
 Choose org.jsystemtest.archetypes:jsystem-tests-archetype version:
-1: 6.0.04
-2: 6.0.04-SNAPSHOT
+1: 6.0.01
+2: 6.0.02-SNAPSHOT
+3: 6.0.02
+4: 6.0.03-SNAPSHOT
+5: 6.1.00-SNAPSHOT
+6: 6.1.00
+7: 6.1.01-SNAPSHOT
+8: 6.1.01
+9: 6.1.02-SNAPSHOT
+10: 6.1.02
+11: 6.1.03-SNAPSHOT
+12: 6.1.03
+13: 6.1.04-SNAPSHOT
+14: 6.1.04
+15: 6.1.05-SNAPSHOT
 ~~~~
 
-Select the latest stable version. In this case we will select 1.
+Select the latest stable version. In this case we will select *14*.
 In the following step, you will be asked to define the project group Id, artifact Id, version and package.
 
 ~~~~
@@ -71,27 +94,27 @@ package: org.jsystem
 Y: : Y
 ~~~~
 
-In this example, we will use org.jsystem as groupId and my-tests-proj as a artifactId. You can leave the default values for the version and package.
-If everything has gone smoothly,  you should get a BUILD SUCCESS message and a project with the following structure would be generated.
+In this example, we will use **org.jsystem** as the groupId and **my-tests-proj** as an artifactId. You can leave the default values for the version and package.
+If everything has gone smoothly,  you should get a *BUILD SUCCESS* message and a project with the following structure would be generated.
 
 ~~~~
 └───my-tests-proj
-|          └───src
-|                └───main
-|                       ├───assembly
-|                       ├───java
-|                       │     └───org
-|                       │          └───jsystem -> Your test code comes here
-|                       └───resources
-|                                  ├───scenarios
-|                                  └───sut
+    └───src
+        └───main
+            ├───assembly
+            ├───java
+            │   └───org
+            │       └───jsystem
+            └───resources
+                ├───scenarios
+                └───sut
 ~~~~
 
 ### Create your first test
 
 **You can import the project as a Maven project to your favorite IDE or edit the source files using any text editor.**
 
-In the folder my-tests-proj/src/main/java/org/jsystem create a new Java class file with the name FileOperations.java. Edit the file and paste the following content.
+In the folder **my-tests-proj/src/main/java/org/jsystem**, create a new Java class file with the name **FileOperations.java**. Edit the file and paste the following content.
  
 ~~~~ Java
 package org.jsystem;
@@ -114,10 +137,12 @@ public class FileOperations extends SystemTestCase4 {
 }
 ~~~~
 
-JSystem tests are very much like regular JUnit tests. The main difference is that JSystem tests classes must extend the SystemTestCase4 class in order to enjoy the various JSystem services.
-The Junit @Test annotation is used to signal JSystem about test methods. To learn more about JUnit visit the JUnit site.
+JSystem tests are very much like regular JUnit tests. The main difference is that JSystem tests classes must extend the **SystemTestCase4** class in order to enjoy the various JSystem services.
+
+The Junit `@Test` annotation is used to signal JSystem about test methods. To learn more about JUnit visit the [JUnit site](http://junit.org/junit4/).
 If you are using any popular Java IDE to create the example, you can already execute the test as a JUnit test
-Add parameters to tests
+
+### Add parameters to tests
 JSystem allows us to define parameters for each test. This allow us to create single tests that can be used for testing various conditions. Each test parameter is a member in our class that has a getter and a setter method.
 
 ~~~~ Java
@@ -151,8 +176,9 @@ public class FileOperations extends SystemTestCase4 {
 }
 ~~~~
 
-It is very common to forget to add setters and getters method to parameters. Remember this if you can’t see the parameters from the runner.
-However, this is enough for exposing parameters to the tests, if we will have more than one test in our class,  each test will expose the same parameters as the test we have just created. To associate the  test method with a subset of parameters, we will use the JSystem '@TestProperties' annotation which has a string array that is used to specify all the associated parameters.
+**Note:** It is very common to forget to add setters and getters method to parameters. Remember this if you can’t see the parameters from the runner.
+
+However, this is enough for exposing parameters to the tests, if we will have more than one test in our class,  each test will expose the same parameters as the test we have just created. To associate the  test method with a subset of parameters, we will use the JSystem's `@TestProperties` annotation which has a string array that is used to specify all the associated parameters.
 
 ~~~~ Java
 	@Test
@@ -173,9 +199,9 @@ Before executing our tests we will need to compile the project. Open your operat
 
 This will use Maven to compile the Java sources in the project target directory.
 
-### Execute The tests
-We now have the minimum requirements for executing JSystem tests. Change directory to the runner folder and launch JSystem by clicking on the run.bat batch file or the run shell script according to your operating system.
-First, we will need to switch to our newly created project. From JSystem, Select File->Switch Project
+### Executing The tests
+We now met the minimum requirements for executing JSystem tests. Change directory to the runner folder and launch JSystem by clicking on the run.bat batch file or the run shell script according to your operating system.
+First, we will need to switch to our newly created project. From JSystem, Select **File->Switch Project**
 
 **IMAGE**
 Switch JSystem Project
@@ -216,7 +242,7 @@ An HTML report would be opened on your default operating system browser.
 Let’s get back to our test code and add some descriptive data.
 
 ### Test name
-By default, JSystem uses the class and method name for describing the tests. To use a more descriptive name for the test we will use the name field of the '@TestProperties' annotation
+By default, JSystem uses the class and method name for describing the tests. To use a more descriptive name for the test we will use the name field of the `@TestProperties` annotation
 
 ~~~~ Java
 	@Test
@@ -246,7 +272,7 @@ It is important to describe to users what our test does exactly . JSystem displa
 ~~~~
 
 ### Parameter description
-To add description to the test parameters, add JSystem @ParameterProperties annotation to the parameter setter method. Use the description field for the parameter description.
+To add description to the test parameters, add JSystem `@ParameterProperties` annotation to the parameter setter method. Use the description field for the parameter description.
 
 ~~~~ Java
 	@ParameterProperties(description = "Expected file name")
@@ -408,9 +434,9 @@ To instantiate the SO from the test add the following method:
 	}
 ~~~~
 
-**'@Before' is used to execute set of preconditions before executing every test in the class.**
+**`@Before` is used to execute set of preconditions before executing every test in the class.**
 
-[Learn more about @Before](http://junit.sourceforge.net/javadoc/org/junit/Before.html)
+[Learn more about `@Before`](http://junit.sourceforge.net/javadoc/org/junit/Before.html)
 
 Edit the test file and paste the following content:
 
