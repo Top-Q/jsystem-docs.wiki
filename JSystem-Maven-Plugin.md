@@ -13,7 +13,7 @@ If you were using JSystem archetypes for creating your automation project as des
 <plugin>
     <groupId>org.jsystemtest</groupId>
     <artifactId>jsystem-maven-plugin</artifactId>
-    <version>6.0.02</version>
+    <version>6.1.04</version>
     <dependencies>
         <dependency>
             <groupId>org.jsystem</groupId>
