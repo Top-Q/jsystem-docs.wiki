@@ -93,9 +93,28 @@ mvn jsystem:run -DxmlFile=myXmlFile.xml
 
 ## Debugging
 
+### From Eclipse
+
 If you are using Eclipse you can easily debug the scenario. From Eclipse menu open **‘Run’->’Debug Configuration’**  and a new Maven Configuration with your project as Base Directory and the plugin configuration as goal.
 ```
 jsystem:run -Dscenario=scenarios/default -Dsut=default.xml
 ```
+
+### Remote Debugging
+
+It can be very useful sometimes to be able to remote debug the execution while it is running on a remote machine. 
+For example, you may encounter a problem that is reproducable only when running the scenarios from you CI system.
+
+To allow remote debugging you will need to add the appropriate JVM options using the `MAVEN_OPTS` environment variable.
+
+In Linux machine, export the variable before running the plugin as shown below:
+
+```` Bash
+export MAVEN_OPTS="-Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_socket,address=8787,server=y,suspend=n"
+```` 
+
+This will open port **8787** for remote debugging. 
+
+If you want the execution to halt so you will have time to connect to the port from your IDE, change the last option to `suspend=y`
 
 
