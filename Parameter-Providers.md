@@ -2,7 +2,7 @@
 
 In some cases, the basic parameterization abilities of JSystem are not enough and there is a need for more complex parameters. For example, in cases we would like to expose a Java object as parameter to the user. In this cases, the **Parameter Providers** can come to our aid.
 
-## Using Parameter Providers
+## Generic Object Parameter Provider
 
 Parameter probiders can expose any Java bean to the user. Java bean is simply a Java class with public, no argument constructor and all it fields are private and are exposed using standard getters and setters.
 
@@ -85,5 +85,9 @@ public class ParameterProvidersExample extends SystemTestCase4{
 
 }
 
+When the user will click on the parameter from the JSystem GUI, JSystem will perform reflection on the Bean class and will expose a dialog to the user with all the class fields.
+
+
 ~~~
 
+## Object Array Parameter Provider
