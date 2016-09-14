@@ -58,7 +58,7 @@ public class Account {
 
 To expose to the user parameter from the above class, we need to add it like any other parameter to our test class, but we will also need to add annotation to specify the specific provider that need to be used. 
 
-~~~Java
+````Java
 public class ParameterProvidersExample extends SystemTestCase4{
 	
 	
@@ -84,10 +84,45 @@ public class ParameterProvidersExample extends SystemTestCase4{
 
 
 }
-
+````
 When the user will click on the parameter from the JSystem GUI, JSystem will perform reflection on the Bean class and will expose a dialog to the user with all the class fields.
 
 
-~~~
+[[images/ParameterProviders/generic_object_parameter_provider.png]]
+
+
 
 ## Object Array Parameter Provider
+
+You can also expose array of objects by using the **Object Array Parameter Provider** instead of the **Generic Object Parameter Provider**
+
+````Java
+public class ParameterProvidersExample extends SystemTestCase4{
+	
+	
+	private Account[] accountArr;
+	
+	/**
+	 * Test with parameter provider
+	 */
+	@Test
+	@TestProperties(name = "Test with parameter provider", paramsInclude = { "account", "accountArr" })
+	public void testWithParameterProvider() {
+		report.report(Arrays.toString(accountArr));
+	}
+	
+	public Account[] getAccountArr() {
+		return accountArr;
+	}
+
+	@UseProvider(provider = jsystem.extensions.paramproviders.ObjectArrayParameterProvider.class)
+	public void setAccountArr(Account[] accountArr) {
+		this.accountArr = accountArr;
+	}
+
+
+}
+
+````
+
+[[images/ParameterProviders/object_array_parameter_provider.png]]
