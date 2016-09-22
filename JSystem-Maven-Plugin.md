@@ -29,6 +29,9 @@ Since Maven plugins are using a separate class loader then the project, we need 
 
 **Notice:** In the version section there is a use in the Maven version range specification for specifying the latest project version.
 
+**Notice:** Always make sure to use the same version in the plugin and in all the JSystem dependencies that exist in your POM files.
+
+
 ## Executing the Plugin
 The plugin can be executed from the command line. Change directory to the test project’s root folder and call to the **run** goal of the **jsystem-maven-plugin**
 
