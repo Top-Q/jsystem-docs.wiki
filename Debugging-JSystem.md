@@ -6,7 +6,9 @@ To understand how to debug JSystem you first need to identify the JVM you want t
 
 ## Debugging the test automation project
 
-In the more common use case, you would like to debug your tests while they are executed from the runner. The simplest way is to tap on the **Debug** checkbox in the runner. 
+In the more common use case, you would like to debug your tests while they are executed from the runner. The simplest way is to tap on the **Debug** checkbox in the runner.
+
+[[images/Debugging/debugging.png]] 
 
 In this mode, when you will click on the **Play** button, the runner will halt until you connect to the JVM remote debugging port. By default, the port is *8787*
 
