@@ -33,6 +33,7 @@
     * [[Run and Summary Properties|Run-and-Summary-Properties]]
 * [[Advanced Functionality|Advanced-Functionality]]
     * [[JSystem Maven Plugin|JSystem-Maven-Plugin]]
+    * [{Debugging JSystem]|[Debugging-JSystem]]
 * Core System Objects
     * Cli (SSH/Telnet/RS323)
  
