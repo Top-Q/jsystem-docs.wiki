@@ -35,6 +35,7 @@
     * [[JSystem Maven Plugin|JSystem-Maven-Plugin]]
     * [[Debugging JSystem|Debugging-JSystem]]
     * [[Reading Building Blocks From Jars|Reading-Building-Blocks-From-Jars]]
+    * [[Scenario API|Scenario-API]]
 * Core System Objects
     * Cli (SSH/Telnet/RS323)
  
