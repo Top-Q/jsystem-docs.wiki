@@ -60,7 +60,7 @@ public void changeScenarioAttributes() throws Exception {
 @Test
 public void createScenarioWithTestAndParameters() throws Exception {
     //Note: it is important to create scenario and add test to it before setting test parameters
-    Scenario s = new         Scenario(ScenariosManager.getInstance().getScenariosDirectoryFiles(),"scenarios/ApiScenarioWithParam");
+    Scenario s = new  Scenario(ScenariosManager.getInstance().getScenariosDirectoryFiles(),"scenarios/ApiScenarioWithParam");
     RunnerTest t1 = new RunnerTest("org.jsystemtest.my_tests_proj.TestsExamples","testWithParameters");
     s.addTest(t1);
 
@@ -94,7 +94,7 @@ public void createScenarioWithTestAndParameters() throws Exception {
 ```Java
 @Test
 public void createScenarioWithFlowControl() throws Exception {
-    Scenario s = new     Scenario(ScenariosManager.getInstance().getScenariosDirectoryFiles(),"scenarios/ApiScenarioWithFor");
+    Scenario s = new Scenario(ScenariosManager.getInstance().getScenariosDirectoryFiles(),"scenarios/ApiScenarioWithFor");
     AntForLoop loop = new AntForLoop();
     loop.setLoopValuesList("1;2;3;4");
     RunnerTest t1 = new RunnerTest("org.jsystemtest.my_tests_proj.TestsExamples","reportSuccess");
