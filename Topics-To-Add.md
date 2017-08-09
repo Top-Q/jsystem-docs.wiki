@@ -5,3 +5,16 @@
 * Validation
 * Context menu plugin
 * Tab plugin
+* Adding system objects without the SUT 
+
+```Java
+		cliConnection = new LinuxDefaultCliConnection();
+		cliConnection.setParent(this);
+		cliConnection.setName("linuxCliConnection");
+		cliConnection.setHost(HOST);
+		cliConnection.setUser(USER);
+		cliConnection.setPassword(PASSWORD);
+		cliConnection.setConnectOnInit(true);
+		cliConnection.init();
+		SystemManagerImpl.getInstance().addSystemObject(cliConnection);
+```
