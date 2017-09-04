@@ -59,14 +59,21 @@ The method `boolean shouldDisplayed(ScenarioTreeNode currentNode, TestsContainer
 
 To add the plugin to JSystem, build your plugin project and copy the plugin jar file and all the required dependencies to the runner **thirdpary/commonLib** folder. If you decide that the plugin should be part of your automation project, this step is not necessary. 
 
-Open the **jsystem.properties** file for edit and add the update the `context.menu.plugin.classes` property with the full name of your plugin class.
+Open the **jsystem.properties** file for edit and add or update the `context.menu.plugin.classes` property with the full name of your plugin class.
 
 For example:
 
 ```
 context.menu.plugin.classes=org.jsystemtest.MyAwesomePlugin
 ```
+*Notice:* You can also set this property from the jsystem properties dialog.
 
-You can also set this property from the jsystem properties dialog.
+## Usage
+
+Restart JSystem if needed and right click on the scenario tree to see your new plugin. 
+
+
+
+
 
 An example for such plugin can be found [here](https://github.com/Top-Q/jsystem-bb-pause-plugin). 
