@@ -36,6 +36,7 @@
     * [[Debugging JSystem|Debugging-JSystem]]
     * [[Reading Building Blocks From Jars|Reading-Building-Blocks-From-Jars]]
     * [[Scenario API|Scenario-API]]
+    * [[Context Menu Plugin|Context-Menu-Plugin]]
 * Core System Objects
     * Cli (SSH/Telnet/RS323)
  
