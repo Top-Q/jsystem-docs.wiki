@@ -50,8 +50,7 @@ Open your operating system console, change directory to the folder that you woul
 **NOTICE:** If you are using Maven 3, the `archetypeCatalog` property is no longer supported. You will need to set the catalog URL in Maven's settings file or to force Maven to use an older version of the *maven-archetype-plugin*
 
 ~~~~
-> mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate -DarchetypeCatalog=http://maven.top-q.co.
-il/content/groups/public/archetype-catalog.xml
+> mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate -DarchetypeCatalog=http://maven.top-q.co.il/content/groups/public/archetype-catalog.xml
 ~~~~
 
 You will be asked to select the archetype to use.
